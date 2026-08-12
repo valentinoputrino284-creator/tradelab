@@ -1,0 +1,911 @@
+index.html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TradeLab Academy</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#080b10;
+    color:#fff;
+}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    height:70px;
+    padding:0 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#0d1118;
+    border-bottom:1px solid #202733;
+}
+
+.logo{
+    font-size:23px;
+    font-weight:bold;
+}
+
+.logo span{
+    color:#19d38a;
+}
+
+nav{
+    display:flex;
+    gap:25px;
+}
+
+nav a{
+    color:#aab1bd;
+    text-decoration:none;
+}
+
+nav a:hover{
+    color:#fff;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 22px;
+    border-radius:7px;
+    text-decoration:none;
+    font-weight:bold;
+    border:none;
+    cursor:pointer;
+}
+
+.primary{
+    background:#19d38a;
+    color:#06100b;
+}
+
+.secondary{
+    background:#171d26;
+    color:#fff;
+    border:1px solid #303946;
+}
+
+.hero{
+    min-height:680px;
+    padding:100px 8%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:50px;
+
+    background:
+    radial-gradient(
+        circle at 80% 30%,
+        #123d31,
+        transparent 40%
+    );
+}
+
+.hero-content{
+    max-width:650px;
+}
+
+.tag{
+    color:#19d38a;
+    font-size:13px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+h1{
+    font-size:65px;
+    line-height:1.02;
+    margin:25px 0;
+}
+
+h1 span{
+    color:#19d38a;
+}
+
+.hero p{
+    color:#9ba4b1;
+    font-size:19px;
+    line-height:1.7;
+    margin-bottom:30px;
+}
+
+.buttons{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.chart{
+    width:390px;
+    height:330px;
+    background:#10151d;
+    border:1px solid #27303b;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 20px 60px rgba(0,0,0,.3);
+}
+
+.chart-top{
+    display:flex;
+    justify-content:space-between;
+    color:#8d96a3;
+    margin-bottom:20px;
+}
+
+.graph{
+    height:210px;
+    position:relative;
+    overflow:hidden;
+}
+
+.line-chart{
+    position:absolute;
+    width:130%;
+    height:140px;
+    border-bottom:3px solid #19d38a;
+    transform:rotate(-13deg);
+    left:-20px;
+    top:60px;
+}
+
+.candle{
+    position:absolute;
+    bottom:20px;
+    width:8px;
+    background:#19d38a;
+}
+
+.c1{left:10%;height:50px}
+.c2{left:20%;height:80px}
+.c3{left:30%;height:35px}
+.c4{left:40%;height:110px}
+.c5{left:50%;height:70px}
+.c6{left:60%;height:130px}
+.c7{left:70%;height:100px}
+.c8{left:80%;height:160px}
+.c9{left:90%;height:125px}
+
+.stats{
+    display:flex;
+    justify-content:space-around;
+    padding:35px 8%;
+    background:#0d1118;
+    border-block:1px solid #202733;
+}
+
+.stat{
+    text-align:center;
+}
+
+.stat strong{
+    display:block;
+    font-size:28px;
+    color:#19d38a;
+}
+
+.stat span{
+    color:#737d8b;
+}
+
+section{
+    padding:90px 7%;
+}
+
+.title{
+    max-width:700px;
+    margin:auto;
+    text-align:center;
+}
+
+.title .tag{
+    display:block;
+    margin-bottom:10px;
+}
+
+.title h2{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.title p{
+    color:#8993a0;
+    line-height:1.7;
+}
+
+.cards,
+.plans{
+    display:flex;
+    justify-content:center;
+    gap:22px;
+    flex-wrap:wrap;
+    margin-top:50px;
+}
+
+.card,
+.plan{
+    width:300px;
+    padding:30px;
+    background:#10151d;
+    border:1px solid #27303b;
+    border-radius:10px;
+}
+
+.card:hover,
+.plan:hover{
+    border-color:#19d38a;
+}
+
+.icon{
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+.card p{
+    color:#8993a0;
+    line-height:1.6;
+    margin-top:12px;
+}
+
+.modules{
+    background:#0b0f15;
+}
+
+.module{
+    max-width:850px;
+    margin:15px auto;
+    padding:22px;
+    background:#10151d;
+    border:1px solid #27303b;
+    border-radius:8px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.module span{
+    color:#8993a0;
+}
+
+.plan.featured{
+    border:2px solid #19d38a;
+}
+
+.price{
+    font-size:36px;
+    font-weight:bold;
+    margin:20px 0;
+}
+
+.plan ul{
+    list-style:none;
+    color:#9aa3af;
+    line-height:2;
+    margin-bottom:25px;
+}
+
+.contact{
+    background:#101b18;
+}
+
+.form{
+    max-width:650px;
+    margin:40px auto;
+    padding:30px;
+    background:#0c1117;
+    border:1px solid #27303b;
+    border-radius:10px;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:15px;
+    margin-bottom:15px;
+    background:#080b10;
+    color:white;
+    border:1px solid #303946;
+    border-radius:7px;
+}
+
+textarea{
+    min-height:120px;
+}
+
+.form button{
+    width:100%;
+    padding:16px;
+    background:#19d38a;
+    border:0;
+    border-radius:7px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.disclaimer{
+    max-width:850px;
+    margin:30px auto 0;
+    color:#687280;
+    font-size:13px;
+    line-height:1.6;
+    text-align:center;
+}
+
+.final{
+    text-align:center;
+    background:#19d38a;
+    color:#06100b;
+}
+
+.final h2{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.final p{
+    margin-bottom:25px;
+}
+
+.final .btn{
+    background:#06100b;
+    color:white;
+}
+
+footer{
+    padding:35px;
+    text-align:center;
+    color:#687280;
+    background:#05070a;
+}
+
+@media(max-width:800px){
+
+    nav{
+        display:none;
+    }
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    h1{
+        font-size:45px;
+    }
+
+    .chart{
+        width:100%;
+        max-width:390px;
+    }
+
+    .stats{
+        flex-direction:column;
+        gap:25px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<header>
+
+<div class="logo">
+Trade<span>Lab</span>
+</div>
+
+<nav>
+<a href="#academia">Academia</a>
+<a href="#programa">Programa</a>
+<a href="#planes">Planes</a>
+<a href="#contacto">Contacto</a>
+</nav>
+
+<a
+class="btn primary"
+href="https://wa.me/5492234464645"
+>
+WhatsApp
+</a>
+
+</header>
+
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="tag">
+TRADING EDUCATION
+</div>
+
+<h1>
+Aprendé trading.
+<span>Operá con conocimiento.</span>
+</h1>
+
+<p>
+Una academia online para aprender análisis de mercados,
+gestión del riesgo y lectura de gráficos desde cero.
+</p>
+
+<div class="buttons">
+
+<a
+class="btn primary"
+href="#planes"
+>
+Ver cursos
+</a>
+
+<a
+class="btn secondary"
+href="https://wa.me/5492234464645?text=Hola!%20Quiero%20informaci%C3%B3n%20sobre%20los%20cursos%20de%20trading."
+>
+💬 Consultar por WhatsApp
+</a>
+
+</div>
+
+</div>
+
+
+<div class="chart">
+
+<div class="chart-top">
+<span>BTC / USD</span>
+<span>Demo</span>
+</div>
+
+<div class="graph">
+
+<div class="line-chart"></div>
+
+<div class="candle c1"></div>
+<div class="candle c2"></div>
+<div class="candle c3"></div>
+<div class="candle c4"></div>
+<div class="candle c5"></div>
+<div class="candle c6"></div>
+<div class="candle c7"></div>
+<div class="candle c8"></div>
+<div class="candle c9"></div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<div class="stats">
+
+<div class="stat">
+<strong>📊</strong>
+<span>Análisis técnico</span>
+</div>
+
+<div class="stat">
+<strong>🧠</strong>
+<span>Psicología</span>
+</div>
+
+<div class="stat">
+<strong>🛡️</strong>
+<span>Gestión del riesgo</span>
+</div>
+
+<div class="stat">
+<strong>🎓</strong>
+<span>Formación</span>
+</div>
+
+</div>
+
+
+<section id="academia">
+
+<div class="title">
+
+<span class="tag">
+LA ACADEMIA
+</span>
+
+<h2>
+Aprendé paso a paso
+</h2>
+
+<p>
+No necesitás experiencia previa. El contenido está
+organizado desde conceptos básicos hasta análisis
+más avanzados.
+</p>
+
+</div>
+
+
+<div class="cards">
+
+<div class="card">
+<div class="icon">📈</div>
+<h3>Análisis técnico</h3>
+<p>
+Aprendé a interpretar gráficos, tendencias,
+soportes y resistencias.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">💰</div>
+<h3>Gestión del riesgo</h3>
+<p>
+Conocé conceptos fundamentales para administrar
+el riesgo de cada operación.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">🧠</div>
+<h3>Psicología</h3>
+<p>
+Trabajá disciplina y toma de decisiones
+sin depender de las emociones.
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<section
+class="modules"
+id="programa"
+>
+
+<div class="title">
+
+<span class="tag">
+PROGRAMA
+</span>
+
+<h2>
+¿Qué vas a aprender?
+</h2>
+
+<p>
+Un recorrido completo por los principales
+conceptos del trading.
+</p>
+
+</div>
+
+
+<div class="module">
+<div>
+<strong>01 — Introducción al trading</strong>
+</div>
+<span>Principiantes</span>
+</div>
+
+<div class="module">
+<div>
+<strong>02 — Lectura de gráficos</strong>
+</div>
+<span>Principiante</span>
+</div>
+
+<div class="module">
+<div>
+<strong>03 — Análisis técnico</strong>
+</div>
+<span>Intermedio</span>
+</div>
+
+<div class="module">
+<div>
+<strong>04 — Gestión del riesgo</strong>
+</div>
+<span>Fundamental</span>
+</div>
+
+<div class="module">
+<div>
+<strong>05 — Psicología del trading</strong>
+</div>
+<span>Fundamental</span>
+</div>
+
+<div class="module">
+<div>
+<strong>06 — Estrategias y práctica</strong>
+</div>
+<span>Intermedio</span>
+</div>
+
+</section>
+
+
+<section id="planes">
+
+<div class="title">
+
+<span class="tag">
+CURSOS
+</span>
+
+<h2>
+Elegí tu plan
+</h2>
+
+<p>
+Accedé al contenido educativo de TradeLab.
+</p>
+
+</div>
+
+
+<div class="plans">
+
+
+<div class="plan">
+
+<h3>Inicial</h3>
+
+<div class="price">
+$25.000
+</div>
+
+<ul>
+<li>✓ Curso básico</li>
+<li>✓ 6 módulos</li>
+<li>✓ Material de estudio</li>
+<li>✓ Acceso online</li>
+</ul>
+
+<a
+class="btn primary"
+href="https://wa.me/5492234464645?text=Hola!%20Me%20interesa%20el%20curso%20Inicial%20de%20TradeLab."
+>
+Consultar
+</a>
+
+</div>
+
+
+<div class="plan featured">
+
+<h3>Profesional</h3>
+
+<div class="price">
+$45.000
+</div>
+
+<ul>
+<li>✓ Curso completo</li>
+<li>✓ 6 módulos</li>
+<li>✓ Material de estudio</li>
+<li>✓ Clases prácticas</li>
+<li>✓ Consultas</li>
+</ul>
+
+<a
+class="btn primary"
+href="https://wa.me/5492234464645?text=Hola!%20Me%20interesa%20el%20curso%20Profesional%20de%20TradeLab."
+>
+Consultar
+</a>
+
+</div>
+
+
+<div class="plan">
+
+<h3>Premium</h3>
+
+<div class="price">
+$70.000
+</div>
+
+<ul>
+<li>✓ Curso completo</li>
+<li>✓ Clases prácticas</li>
+<li>✓ Material avanzado</li>
+<li>✓ Seguimiento educativo</li>
+<li>✓ Consultas</li>
+</ul>
+
+<a
+class="btn primary"
+href="https://wa.me/5492234464645?text=Hola!%20Me%20interesa%20el%20curso%20Premium%20de%20TradeLab."
+>
+Consultar
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section
+class="contact"
+id="contacto"
+>
+
+<div class="title">
+
+<span class="tag">
+CONTACTO
+</span>
+
+<h2>
+¿Querés información?
+</h2>
+
+<p>
+Completá tus datos y se abrirá WhatsApp con
+tu consulta preparada.
+</p>
+
+</div>
+
+
+<form
+class="form"
+id="contactForm"
+>
+
+<input
+id="nombre"
+type="text"
+placeholder="Tu nombre"
+required
+>
+
+<input
+id="email"
+type="email"
+placeholder="Tu email"
+required
+>
+
+<select
+id="nivel"
+required
+>
+
+<option value="">
+Tu nivel de experiencia
+</option>
+
+<option>Principiante</option>
+<option>Intermedio</option>
+<option>Avanzado</option>
+
+</select>
+
+
+<textarea
+id="consulta"
+placeholder="¿Qué querés consultar?"
+required
+></textarea>
+
+
+<button type="submit">
+💬 ENVIAR CONSULTA POR WHATSAPP
+</button>
+
+</form>
+
+
+<div class="disclaimer">
+
+Contenido exclusivamente educativo.
+El trading y las inversiones implican riesgos.
+La información de esta página no constituye
+asesoramiento financiero ni garantiza resultados.
+
+</div>
+
+</section>
+
+
+<section class="final">
+
+<h2>
+¿Querés empezar a aprender?
+</h2>
+
+<p>
+Escribinos y recibí información sobre los cursos.
+</p>
+
+<a
+class="btn"
+href="https://wa.me/5492234464645?text=Hola!%20Quiero%20informaci%C3%B3n%20sobre%20TradeLab."
+>
+Hablar por WhatsApp
+</a>
+
+</section>
+
+
+<footer>
+
+TradeLab Academy © 2026
+
+<br><br>
+
+Educación sobre trading y mercados financieros.
+
+</footer>
+
+
+<script>
+
+document
+.getElementById("contactForm")
+.addEventListener("submit", function(event){
+
+event.preventDefault();
+
+const nombre =
+document.getElementById("nombre").value;
+
+const email =
+document.getElementById("email").value;
+
+const nivel =
+document.getElementById("nivel").value;
+
+const consulta =
+document.getElementById("consulta").value;
+
+
+const mensaje =
+"Hola TradeLab! 👋\n\n" +
+"Quiero información sobre los cursos.\n\n" +
+"Nombre: " + nombre + "\n" +
+"Email: " + email + "\n" +
+"Nivel: " + nivel + "\n" +
+"Consulta: " + consulta;
+
+
+const url =
+"https://wa.me/5492234464645?text=" +
+encodeURIComponent(mensaje);
+
+
+window.location.href = url;
+
+});
+
+</script>
+
+
+</body>
+</html>
